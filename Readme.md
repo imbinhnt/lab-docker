@@ -19,7 +19,7 @@ Controller (API v1) → Service (@Transactional) → Repository (Spring Data JPA
 
 ## Yêu cầu
 
-- JDK 17+ (CI và Docker dùng JDK 21)
+- JDK 21 (CI và Docker dùng JDK 21)
 - Docker + Docker Compose
 - Không cần cài Maven — dùng Maven Wrapper (`./mvnw`)
 
@@ -160,7 +160,13 @@ docker build -t <dockerhub-user>/java-web-demo:local .
 docker compose up -d --build        # dev
 docker compose logs -f app
 docker inspect --format '{{.State.Health.Status}}' demo-app
+docker stats --no-stream demo-app demo-db
+docker inspect --format '{{.HostConfig.NanoCpus}} {{.HostConfig.Memory}}' demo-app
 ```
+
+`docker-compose.yml` đặt giới hạn 1 CPU và 512 MB cho mỗi dịch vụ, đồng thời chỉ
+publish cổng PostgreSQL ra `127.0.0.1`. Chỉnh `deploy.resources.limits` nếu cần
+mức khác.
 
 ## CI/CD
 
